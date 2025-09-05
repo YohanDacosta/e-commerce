@@ -7,15 +7,13 @@ use Symfony\Component\HttpKernel\Exception;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use App\Service\ProductService;
 
 class ProductUploadController extends AbstractController
 {
     public function __construct(
-        private ProductService $productService,
-        private SerializerInterface $serializer
+        private ProductService $productService
     )
     {}
 
