@@ -5,8 +5,10 @@ namespace App\Controller\Admin;
 use App\Entity\OrderItem;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 
 #[IsGranted('ROLE_ADMIN')]
@@ -17,14 +19,15 @@ class OrderItemCrudController extends AbstractCrudController
         return OrderItem::class;
     }
 
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            IdField::new('id')->onlyOnIndex(),
+            IntegerField::new('quantity'),
+            MoneyField::new('unit_price')->setCurrency('CHF'),
+            AssociationField::new('product')->autocomplete(),
+            AssociationField::new('solicit')->autocomplete(),
+            DateTimeField::new('createdAt')->onlyOnIndex()
         ];
     }
-    */
 }
