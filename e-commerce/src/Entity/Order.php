@@ -6,8 +6,8 @@ use ApiPlatform\Metadata\ApiResource;
 use App\Enum\Status;
 use App\Repository\OrderRepository;
 use DateTimeImmutable;
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
@@ -55,6 +55,11 @@ class Order
         $this->id = Uuid::v4();
         $this->createdAt = new DateTimeImmutable('now');
         $this->orderItem = new ArrayCollection();
+    }
+
+    public function __toString()
+    {
+        return $this->id;
     }
 
     public function getId(): ?Uuid
