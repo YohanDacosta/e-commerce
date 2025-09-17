@@ -7,12 +7,16 @@ use App\DataTransformer\Api\User\UserPostDataTransformer;
 use App\State\Processor\User\PersistProcessorInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
+use App\Service\MailerService;
+use App\Service\UserService;
 
 class UserPostProcessor implements PersistProcessorInterface
 {
     public function __construct(
         private UserPostDataTransformer $userDataTransformer,
         private ProcessorInterface $persistProcessor,
+        private MailerService $mailerService,
+        private UserService $userService
     )
     {}
 
@@ -30,6 +34,18 @@ class UserPostProcessor implements PersistProcessorInterface
         $user = $this->userDataTransformer->transform($data);
 
     	$this->persistProcessor->process($user, $operation, $uriVariables, $context);
+
+        $url = $this->userService->generateUrl($user);
+
+        $this->mailerService->sendEmail(
+            $user->getEmail(),
+            'Thanks for signing up!',
+            'auth/emails/signup.html.twig',
+            $context = [
+                'expiration_date' => new \DateTime('+7 days'),
+                'url' => $url
+            ]
+        );
 
         return $user;
     }

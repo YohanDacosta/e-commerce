@@ -2,29 +2,29 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiProperty;
 use DateTimeImmutable;
+use App\Dto\UserDto;
+use App\Repository\UserRepository;
+use App\Controller\UserUploadController;
+use App\State\Processor\User\UserPostProcessor;
+use App\State\Processor\User\UserPatchProcessor;
+use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Serializer\Annotation\SerializedName;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-use Doctrine\ORM\Mapping as ORM;
-use App\Dto\UserDto;
-use App\Repository\UserRepository;
-use App\State\Processor\User\UserPostProcessor;
+use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
-use App\Controller\UserUploadController;
-use App\State\Processor\User\UserPatchProcessor;
-use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\Serializer\Annotation\Groups;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
-use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -119,11 +119,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[Groups(groups: ['user:read'])]
     public ?string $contentUrl = null;
 
+    #[ORM\Column]
+    private ?bool $activated = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $token = null;
+
     public function __construct()
     {
         $this->id = Uuid::v4();
         $this->roles = $this->getRoles();
         $this->createdAt = new DateTimeImmutable("now");
+        $this->activated = false;
     }
 
     public function getId(): ?Uuid
@@ -279,5 +286,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         $this->plainPassword = null;
+    }
+
+    public function isActivated(): ?bool
+    {
+        return $this->activated;
+    }
+
+    public function setActivated(bool $activated): static
+    {
+        $this->activated = $activated;
+
+        return $this;
+    }
+
+    public function getToken(): ?string
+    {
+        return $this->token;
+    }
+
+    public function setToken(?string $token): static
+    {
+        $this->token = $token;
+
+        return $this;
     }
 }
