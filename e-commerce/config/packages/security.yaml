@@ -13,6 +13,7 @@ security:
     dev:
       pattern: ^/(_(profiler|wdt)|css|images|js)/
       security: false
+
     login:
       pattern: ^/api/login_check
       stateless: true
@@ -23,6 +24,8 @@ security:
         password_path: password
         success_handler: lexik_jwt_authentication.handler.authentication_success
         failure_handler: lexik_jwt_authentication.handler.authentication_failure
+      user_checker: App\Security\UserChecker
+
     api:
       pattern: ^/api
       stateless: true
