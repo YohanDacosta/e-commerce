@@ -1,11 +1,11 @@
-# E-commerce Platform API REST con Symfony, API Platform y JWT
+# E-commerce Platform API REST with Symfony, API Platform and JWT
 
-Una aplicación de **E-commerce** desarrollada con **PHP 8.2** / **Symfony 7.2** / **API Platform 4.1** / **JWT** usando **LexikJWTAuthenticationBundle 3.1** / **DTOs** / **Docker Compose**. 
-La cual permite a los usuarios explorar productos, gestionar un carrito de compras y realizar pedidos de forma segura.
+An **E-commerce** application developed with **PHP 8.2** / **Symfony 7.2** / **API Platform 4.1** / **JWT** , using **LexikJWTAuthenticationBundle 3.1** / **DTOs** / **Docker Compose**.
+It allows users to browse products, manage a shopping cart, and place orders securely.
 
 ---
 
-## Tecnologías utilizadas
+## Technologies Used
 
 -   PHP 8.2 (FPM)
 -   Symfony 7
@@ -20,43 +20,43 @@ La cual permite a los usuarios explorar productos, gestionar un carrito de compr
 
 ---
 
-## Características principales
+## Main Features
 
--   Gestión de **Usuarios** (login con JWT)
--   Gestión de **Productos**
--   Gestión de **Categorias**
--   Gestión de **Orden**
--   Gestión de **Orden por Productos**
--   DTOs para exponer solo los campos necesarios en la API para la Entidad Usuario
--   Autenticación y autorización con **JWT**
--   API RESTful lista para consumir desde frontend o mobile
--   Soporte para tests unitarios y funcionales
+-   **User** management (JWT login)
+-   **Product** management
+-   **Category** management
+-   **Order** management
+-   **Order-Product** management
+-   DTOs to expose only the necessary fields in the API for the User entity
+-   Authentication y authorization with **JWT**
+-   RESTful API ready to be consumed by frontend or mobile applications
+-   Support for unit and functional tests
 
 ---
 
-## Instalación con Docker
+## Installation with Docker
 
-1. **Clonar el repositorio**
+1. **Clone the repository**
 
 ````bash
 git clone https://github.com/YohanDacosta/e-commerce.git
 cd e-commerce
 
 ````
-2. **Crear los contenedares e imagenes**
+2. **Build images and start containers**
 
 ````bash
 docker-compose exec up -d --build
 
 ````
-4. **Instalar dependencias**
+4. **Install dependencies**
 
 ````bash
 docker-compose exec -it php bash
 composer install
 
 ````
-5. **Postman**
+5. API Testing **Postman**
 
 ````bash
-"http://localhost:8060/api/users" [Get] - Obtener todos los usuarios en la Base de Datos.
+"http://localhost:8060/api/users" [Get] - Retrieve all users stored in the database.
